@@ -1,11 +1,12 @@
+
 {
   "expo": {
-    "name": "my-app",
-    "slug": "my-app",
+    "name": "Pocket Gallery",
+    "slug": "pocket-gallery",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "myapp",
+    "scheme": "pocket-gallery",
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/expo.icon"
@@ -20,8 +21,8 @@
       "predictiveBackGestureEnabled": false
     },
     "web": {
-"output": "server",
-  "favicon": "./assets/images/favicon.png"
+      "output": "server",
+      "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
       "expo-router",

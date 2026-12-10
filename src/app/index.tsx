@@ -7,6 +7,7 @@ import {
   ActivityIndicator,
   Alert,
   FlatList,
+  Platform,
   Pressable,
   StyleSheet,
   Text,
@@ -108,15 +109,21 @@ export default function Index() {
         imageUrl: artwork.images?.web?.url ?? '',
       });
 
-      Alert.alert(
-        'Saved!',
-        'Artwork added to favourites.'
-      );
-    } catch {
-      Alert.alert(
-        'Error',
-        'Could not save artwork.'
-      );
+      if (Platform.OS === 'web') {
+        window.alert('Artwork added to favourites!');
+      } else {
+        Alert.alert('Saved!', 'Artwork added to favourites.');
+      }
+    } catch (error) {
+      console.error('Save favourite error:', error);
+
+      if (Platform.OS === 'web') {
+        window.alert(
+          'Could not save artwork. Check the console for errors.'
+        );
+      } else {
+        Alert.alert('Error', 'Could not save artwork.');
+      }
     }
   }
 
@@ -239,7 +246,7 @@ export default function Index() {
             <Text style={styles.message}>
               No artworks found.
             </Text>
-          ) : null
+          ) : undefined
         }
 
         // Load more
@@ -270,7 +277,7 @@ export default function Index() {
                 </Pressable>
               )}
             </View>
-          ) : null
+          ) : undefined
         }
       />
 
@@ -360,15 +367,17 @@ const styles = StyleSheet.create({
   },
 
   artCard: {
-  flex: 1,
-  margin: 6,
-  backgroundColor: '#E5DDD0',
-  borderRadius: 12,
-  padding: 10,
-},
-  row: {
-  justifyContent: 'space-between',
+    flex: 1,
+    margin: 6,
+    backgroundColor: '#E5DDD0',
+    borderRadius: 12,
+    padding: 10,
   },
+
+  row: {
+    justifyContent: 'space-between',
+  },
+
   artImage: {
     width: '100%',
     height: 185,
@@ -440,7 +449,6 @@ const styles = StyleSheet.create({
     color: '#555',
   },
 
-  // Bottom navigation styles
   bottomBar: {
     flexDirection: 'row',
     justifyContent: 'space-around',
