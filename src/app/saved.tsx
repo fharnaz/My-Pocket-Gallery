@@ -1,4 +1,3 @@
-
 import { Image } from 'expo-image';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
@@ -35,35 +34,35 @@ export default function SavedScreen() {
 
   useFocusEffect(
     useCallback(() => {
+      setLoading(true);
       loadFavorites();
     }, [])
   );
 
-async function handleRemove(id: number) {
-  Alert.alert(
-    'Remove artwork?',
-    'Are you sure you want to remove this artwork from your favourites?',
-    [
-      {
-        text: 'Cancel',
-        style: 'cancel',
-      },
-      {
-        text: 'Remove',
-        style: 'destructive',
-        onPress: async () => {
-          try {
-            await removeFavorite(id);
-            await loadFavorites();
-          } catch {
-            Alert.alert('Error', 'Could not remove artwork.');
-          }
+  async function handleRemove(id: number) {
+    Alert.alert(
+      'Remove artwork?',
+      'Are you sure you want to remove this artwork from your favourites?',
+      [
+        {
+          text: 'Cancel',
+          style: 'cancel',
         },
-      },
-    ]
-  );
-}
-
+        {
+          text: 'Remove',
+          style: 'destructive',
+          onPress: async () => {
+            try {
+              await removeFavorite(id);
+              await loadFavorites();
+            } catch {
+              Alert.alert('Error', 'Could not remove artwork.');
+            }
+          },
+        },
+      ]
+    );
+  }
 
   return (
     <View style={styles.container}>
@@ -111,7 +110,12 @@ async function handleRemove(id: number) {
         )}
         ListEmptyComponent={
           loading ? (
-            <ActivityIndicator size="large" color="#242424" />
+            <View style={styles.loadingContainer}>
+              <ActivityIndicator size="large" color="#242424" />
+              <Text style={styles.empty}>
+                Loading saved artworks...
+              </Text>
+            </View>
           ) : (
             <Text style={styles.empty}>
               No saved artworks yet. Go to Home and save an artwork!
@@ -137,6 +141,10 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#F7F3EA',
+  },
+  loadingContainer: {
+    alignItems: 'center',
+    marginTop: 30,
   },
   content: {
     padding: 24,
