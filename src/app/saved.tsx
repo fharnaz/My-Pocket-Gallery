@@ -3,18 +3,18 @@ import { Image } from 'expo-image';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 import {
-    ActivityIndicator,
-    Alert,
-    FlatList,
-    Pressable,
-    StyleSheet,
-    Text,
-    View,
+  ActivityIndicator,
+  Alert,
+  FlatList,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
 } from 'react-native';
 
 import {
-    getFavorites,
-    removeFavorite,
+  getFavorites,
+  removeFavorite,
 } from '../db/favorites';
 
 export default function SavedScreen() {
@@ -39,14 +39,31 @@ export default function SavedScreen() {
     }, [])
   );
 
-  async function handleRemove(id: number) {
-    try {
-      await removeFavorite(id);
-      await loadFavorites();
-    } catch {
-      Alert.alert('Error', 'Could not remove artwork.');
-    }
-  }
+async function handleRemove(id: number) {
+  Alert.alert(
+    'Remove artwork?',
+    'Are you sure you want to remove this artwork from your favourites?',
+    [
+      {
+        text: 'Cancel',
+        style: 'cancel',
+      },
+      {
+        text: 'Remove',
+        style: 'destructive',
+        onPress: async () => {
+          try {
+            await removeFavorite(id);
+            await loadFavorites();
+          } catch {
+            Alert.alert('Error', 'Could not remove artwork.');
+          }
+        },
+      },
+    ]
+  );
+}
+
 
   return (
     <View style={styles.container}>
